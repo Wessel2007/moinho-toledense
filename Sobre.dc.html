@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<div style="--cream:oklch(97% 0.01 95);--paper:oklch(99% 0.004 95);--ink:oklch(20% 0.015 150);--ink-soft:oklch(40% 0.015 150);--wood:oklch(26% 0.05 150);--wood2:oklch(33% 0.06 150);--gold:oklch(80% 0.15 95);--gold-deep:oklch(70% 0.15 92);--terracotta:oklch(52% 0.19 25);--terracotta-deep:oklch(44% 0.19 24);--line:oklch(88% 0.015 95);font-family:'Karla',sans-serif;background:var(--cream);color:var(--ink);min-height:100vh;overflow-x:hidden;">
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700;800;900&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="./image-slot.js"></script>
+<style>
+body{margin:0;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes grainShift{0%{background-position:0 0}100%{background-position:160px 90px}}
+@keyframes cardPop{0%{transform:translateY(0) scale(1)}50%{transform:translateY(-9px) scale(1.025)}100%{transform:translateY(-6px) scale(1.01)}}
+@keyframes pulseRing{0%{box-shadow:0 0 0 0 rgba(150,66,38,.5)}70%{box-shadow:0 0 0 18px rgba(150,66,38,0)}100%{box-shadow:0 0 0 0 rgba(150,66,38,0)}}
+</style>
+</helmet>
+<header style="position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:14px 5vw;background:var(--wood);box-shadow:0 4px 24px rgba(0,0,0,.25);flex-wrap:wrap;">
+<a href="Home.dc.html" style="display:flex;align-items:center;gap:14px;text-decoration:none;">
+<img src="uploads/moinho.png" alt="Moinho Toledense" style="height:50px;width:auto;display:block;border-radius:8px;"/>
+<span style="display:flex;flex-direction:column;line-height:1.15;">
+<span style="font-family:'Bitter',serif;font-weight:800;font-size:19px;color:var(--cream);letter-spacing:.3px;">MOINHO TOLEDENSE</span>
+<span style="font-size:11px;color:var(--gold);letter-spacing:2.5px;text-transform:uppercase;">Ração & Agropecuária</span>
+</span>
+</a>
+<nav style="display:flex;align-items:center;gap:30px;flex-wrap:wrap;">
+<a href="Home.dc.html" style="color:var(--cream);text-decoration:none;font-weight:600;font-size:15px;" style-hover="color:var(--gold);">Início</a>
+<a href="Sobre.dc.html" style="color:var(--gold);text-decoration:none;font-weight:700;font-size:15px;">Sobre</a>
+<a href="Contato.dc.html" style="color:var(--cream);text-decoration:none;font-weight:600;font-size:15px;" style-hover="color:var(--gold);">Contato</a>
+<a href="{{ waLink }}" target="_blank" rel="noopener" style="background:var(--terracotta);color:white;text-decoration:none;padding:10px 22px;border-radius:999px;font-weight:700;font-size:14px;" style-hover="background:var(--terracotta-deep);">WhatsApp</a>
+</nav>
+</header>
+<section style="position:relative;padding:110px 6vw 90px;background:radial-gradient(circle at 85% 20%, var(--wood2) 0%, transparent 55%), repeating-linear-gradient(115deg, oklch(30% 0.055 150) 0px, oklch(30% 0.055 150) 2px, transparent 2px, transparent 7px), linear-gradient(165deg, var(--wood) 0%, oklch(15% 0.04 150) 100%);overflow:hidden;" style-before="content:'';position:absolute;inset:0;background-image:repeating-linear-gradient(115deg, oklch(50% 0.08 150 / .25) 0px, oklch(50% 0.08 150 / .25) 2px, transparent 2px, transparent 9px);animation:grainShift 22s linear infinite;pointer-events:none;">
+<div style="position:relative;z-index:2;max-width:700px;">
+<span style="display:inline-block;padding:7px 16px;border:1px solid var(--gold);border-radius:999px;color:var(--gold);font-size:13px;letter-spacing:1.5px;text-transform:uppercase;font-weight:600;margin-bottom:24px;">Sobre nós</span>
+<h1 style="font-family:'Bitter',serif;font-weight:800;font-size:clamp(34px,4.6vw,56px);line-height:1.1;color:var(--cream);margin:0 0 18px;animation:fadeUp .8s ease-out both;">{{ heroTagline }}</h1>
+</div>
+</section>
+<section style="padding:100px 6vw;max-width:1280px;margin:0 auto;">
+<div style="display:grid;grid-template-columns:minmax(280px,420px) 1fr;gap:60px;align-items:center;">
+<div style="border-radius:18px;overflow:hidden;height:380px;">
+<image-slot id="sobre-hero" shape="rect" placeholder="foto: moinho ou fachada"></image-slot>
+</div>
+<div>
+<span style="color:var(--terracotta);font-weight:700;letter-spacing:2px;text-transform:uppercase;font-size:13px;">Nossa trajetória</span>
+<h2 style="font-family:'Bitter',serif;font-weight:800;font-size:clamp(26px,3vw,36px);margin:12px 0 20px;">Grão a grão, com a mesma família até hoje.</h2>
+<p style="font-size:16px;line-height:1.75;color:var(--ink-soft);margin:0 0 20px;">O Moinho Toledense nasceu do trabalho de Edelberto Wessel e cresceu junto com Toledo, atendendo produtores e famílias que precisavam de um fornecedor de confiança pra alimentar seus animais — do cão de casa à criação no sítio.</p>
+<p style="font-size:16px;line-height:1.75;color:var(--ink-soft);margin:0;">Hoje seguimos sob a mesma família, com um time que entende do assunto e não empurra produto: orienta. É por isso que preferimos conversar sobre preço e indicação diretamente pelo WhatsApp — cada animal e cada bolso é diferente.</p>
+</div>
+</div>
+</section>
+<section style="padding:80px 6vw;background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+<div style="max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:30px;text-align:center;">
+<div>
+<h3 style="font-family:'Bitter',serif;font-weight:800;font-size:22px;color:var(--terracotta);margin:0 0 10px;">Tradição</h3>
+<p style="font-size:14.5px;line-height:1.6;color:var(--ink-soft);margin:0;">Um nome que Toledo conhece há muito tempo.</p>
+</div>
+<div>
+<h3 style="font-family:'Bitter',serif;font-weight:800;font-size:22px;color:var(--terracotta);margin:0 0 10px;">Orientação técnica</h3>
+<p style="font-size:14.5px;line-height:1.6;color:var(--ink-soft);margin:0;">Indicação certa pra cada animal, sem enrolação.</p>
+</div>
+<div>
+<h3 style="font-family:'Bitter',serif;font-weight:800;font-size:22px;color:var(--terracotta);margin:0 0 10px;">Compromisso local</h3>
+<p style="font-size:14.5px;line-height:1.6;color:var(--ink-soft);margin:0;">Família de Toledo cuidando de quem é de Toledo.</p>
+</div>
+</div>
+</section>
+<section style="padding:100px 6vw;max-width:1280px;margin:0 auto;">
+<div style="max-width:640px;margin:0 0 56px;">
+<span style="color:var(--terracotta);font-weight:700;letter-spacing:2px;text-transform:uppercase;font-size:13px;">Quem cuida de você</span>
+<h2 style="font-family:'Bitter',serif;font-weight:800;font-size:clamp(28px,3.4vw,42px);margin:10px 0 0;">Nossa equipe</h2>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px;">
+<div style="background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:32px 28px;text-align:center;opacity:0;transform:translateY(24px);transition:opacity .7s ease-out, transform .7s ease-out;" data-reveal="1" style-hover="animation:cardPop .5s ease forwards;box-shadow:0 16px 32px rgba(0,0,0,.08);">
+<sc-if value="{{ showTeamPhotos }}" hint-placeholder-val="{{ true }}">
+<div style="width:110px;height:110px;border-radius:50%;overflow:hidden;margin:0 auto 20px;">
+<image-slot id="sobre-team-1" shape="circle" placeholder="foto"></image-slot>
+</div>
+</sc-if>
+<h3 style="font-family:'Bitter',serif;font-weight:700;font-size:19px;margin:0 0 6px;">Edelberto Wessel</h3>
+<p style="font-size:13.5px;color:var(--terracotta);font-weight:700;letter-spacing:.5px;text-transform:uppercase;margin:0;">Fundador</p>
+</div>
+<div style="background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:32px 28px;text-align:center;opacity:0;transform:translateY(24px);transition:opacity .7s ease-out, transform .7s ease-out;" data-reveal="1" style-hover="animation:cardPop .5s ease forwards;box-shadow:0 16px 32px rgba(0,0,0,.08);">
+<sc-if value="{{ showTeamPhotos }}" hint-placeholder-val="{{ true }}">
+<div style="width:110px;height:110px;border-radius:50%;overflow:hidden;margin:0 auto 20px;">
+<image-slot id="sobre-team-2" shape="circle" placeholder="foto"></image-slot>
+</div>
+</sc-if>
+<h3 style="font-family:'Bitter',serif;font-weight:700;font-size:19px;margin:0 0 6px;">Edelberto John Wessel</h3>
+<p style="font-size:13.5px;color:var(--terracotta);font-weight:700;letter-spacing:.5px;text-transform:uppercase;margin:0;">Sócio-proprietário</p>
+</div>
+<div style="background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:32px 28px;text-align:center;opacity:0;transform:translateY(24px);transition:opacity .7s ease-out, transform .7s ease-out;" data-reveal="1" style-hover="animation:cardPop .5s ease forwards;box-shadow:0 16px 32px rgba(0,0,0,.08);">
+<sc-if value="{{ showTeamPhotos }}" hint-placeholder-val="{{ true }}">
+<div style="width:110px;height:110px;border-radius:50%;overflow:hidden;margin:0 auto 20px;">
+<image-slot id="sobre-team-3" shape="circle" placeholder="foto"></image-slot>
+</div>
+</sc-if>
+<h3 style="font-family:'Bitter',serif;font-weight:700;font-size:19px;margin:0 0 6px;">Luiz Henrique Wessel</h3>
+<p style="font-size:13.5px;color:var(--terracotta);font-weight:700;letter-spacing:.5px;text-transform:uppercase;margin:0;">Gerente</p>
+</div>
+</div>
+</section>
+<section style="padding:90px 6vw;background:var(--wood);color:var(--cream);text-align:center;">
+<h2 style="font-family:'Bitter',serif;font-weight:800;font-size:clamp(26px,3vw,38px);margin:0 0 18px;">Quer saber mais ou tirar uma dúvida?</h2>
+<p style="font-size:16px;color:oklch(88% 0.01 85);margin:0 0 32px;max-width:520px;margin-left:auto;margin-right:auto;">Fale com a gente pelo WhatsApp — preços e recomendações passamos direto por lá.</p>
+<a href="{{ waLink }}" target="_blank" rel="noopener" style="display:inline-block;background:var(--terracotta);color:white;text-decoration:none;padding:16px 34px;border-radius:10px;font-weight:700;font-size:16px;" style-hover="background:var(--terracotta-deep);">Falar no WhatsApp</a>
+</section>
+<footer style="padding:70px 6vw 40px;background:var(--wood2);color:oklch(88% 0.01 85);">
+<div style="max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:50px;">
+<div>
+<div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+<img src="uploads/moinho.png" alt="Moinho Toledense" style="height:44px;border-radius:8px;"/>
+<span style="font-family:'Bitter',serif;font-weight:800;font-size:17px;color:var(--cream);">MOINHO TOLEDENSE</span>
+</div>
+<p style="font-size:14px;line-height:1.6;max-width:320px;margin:0;">Ração e insumos agropecuários em Toledo (PR). Atendimento técnico, sem cliché.</p>
+</div>
+<div>
+<h4 style="color:var(--cream);font-size:14px;letter-spacing:1.5px;text-transform:uppercase;margin:0 0 16px;">Navegue</h4>
+<div style="display:flex;flex-direction:column;gap:10px;">
+<a href="Home.dc.html" style="color:inherit;text-decoration:none;font-size:14px;" style-hover="color:var(--gold);">Início</a>
+<a href="Sobre.dc.html" style="color:inherit;text-decoration:none;font-size:14px;" style-hover="color:var(--gold);">Sobre nós</a>
+<a href="Contato.dc.html" style="color:inherit;text-decoration:none;font-size:14px;" style-hover="color:var(--gold);">Contato</a>
+</div>
+</div>
+<div>
+<h4 style="color:var(--cream);font-size:14px;letter-spacing:1.5px;text-transform:uppercase;margin:0 0 16px;">Contato</h4>
+<p style="font-size:14px;line-height:1.6;margin:0 0 6px;">Av. Maripá, 6001</p>
+<p style="font-size:14px;line-height:1.6;margin:0 0 14px;">Jardim La Salle, Toledo - PR</p>
+<a href="{{ waLink }}" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:none;font-weight:700;font-size:14px;">WhatsApp: (45) 99916-7734</a>
+</div>
+</div>
+<div style="max-width:1280px;margin:50px auto 0;padding-top:24px;border-top:1px solid oklch(38% 0.05 150);font-size:12.5px;color:oklch(65% 0.01 85);">© {{ year }} Moinho Toledense. Todos os direitos reservados.</div>
+</footer>
+<a href="{{ waLink }}" target="_blank" rel="noopener" style="position:fixed;bottom:26px;right:26px;z-index:60;display:flex;align-items:center;gap:10px;background:var(--terracotta);color:white;text-decoration:none;padding:15px 22px;border-radius:999px;font-weight:700;font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,.35);animation:pulseRing 2.4s infinite;" style-hover="background:var(--terracotta-deep);">
+<span style="width:9px;height:9px;border-radius:50%;background:white;"></span>
+Fale no WhatsApp
+</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;heroTagline&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Uma trajetória construída grão a grão, com a mesma família até hoje.&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Conteúdo&quot;},&quot;showTeamPhotos&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Equipe&quot;},&quot;whatsappMessage&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Olá! Vi a página sobre o Moinho Toledense e gostaria de saber mais.&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;WhatsApp&quot;}}">
+class Component extends DCLogic {
+  componentDidMount() {
+    this._observer = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) {
+          en.target.style.opacity = '1';
+          en.target.style.transform = 'none';
+          this._observer.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -80px 0px' });
+    document.querySelectorAll('[data-reveal]').forEach((el) => this._observer.observe(el));
+  }
+  componentWillUnmount() {
+    if (this._observer) this._observer.disconnect();
+  }
+  renderVals() {
+    const msg = this.props.whatsappMessage ?? 'Olá! Vi a página sobre o Moinho Toledense e gostaria de saber mais.';
+    const waLink = 'https://wa.me/5545999167734?text=' + encodeURIComponent(msg);
+    return {
+      waLink,
+      heroTagline: this.props.heroTagline ?? 'Uma trajetória construída grão a grão, com a mesma família até hoje.',
+      showTeamPhotos: this.props.showTeamPhotos ?? true,
+      year: new Date().getFullYear(),
+    };
+  }
+}
+</script>
+</body>
+</html>

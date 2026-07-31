@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<div style="--cream:oklch(97% 0.01 95);--paper:oklch(99% 0.004 95);--ink:oklch(20% 0.015 150);--ink-soft:oklch(40% 0.015 150);--wood:oklch(26% 0.05 150);--wood2:oklch(33% 0.06 150);--gold:oklch(80% 0.15 95);--gold-deep:oklch(70% 0.15 92);--terracotta:oklch(52% 0.19 25);--terracotta-deep:oklch(44% 0.19 24);--line:oklch(88% 0.015 95);font-family:'Karla',sans-serif;background:var(--cream);color:var(--ink);min-height:100vh;overflow-x:hidden;">
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700;800;900&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="./image-slot.js"></script>
+<style>
+body{margin:0;}
+@keyframes grainShift{0%{background-position:0 0}100%{background-position:160px 90px}}
+@keyframes dotPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.5);opacity:.55}}
+@keyframes pulseRing{0%{box-shadow:0 0 0 0 rgba(150,66,38,.5)}70%{box-shadow:0 0 0 18px rgba(150,66,38,0)}100%{box-shadow:0 0 0 0 rgba(150,66,38,0)}}
+</style>
+</helmet>
+<header style="position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:14px 5vw;background:var(--wood);box-shadow:0 4px 24px rgba(0,0,0,.25);flex-wrap:wrap;">
+<a href="Home.dc.html" style="display:flex;align-items:center;gap:14px;text-decoration:none;">
+<img src="uploads/moinho.png" alt="Moinho Toledense" style="height:50px;width:auto;display:block;border-radius:8px;"/>
+<span style="display:flex;flex-direction:column;line-height:1.15;">
+<span style="font-family:'Bitter',serif;font-weight:800;font-size:19px;color:var(--cream);letter-spacing:.3px;">MOINHO TOLEDENSE</span>
+<span style="font-size:11px;color:var(--gold);letter-spacing:2.5px;text-transform:uppercase;">Ração & Agropecuária</span>
+</span>
+</a>
+<nav style="display:flex;align-items:center;gap:30px;flex-wrap:wrap;">
+<a href="Home.dc.html" style="color:var(--cream);text-decoration:none;font-weight:600;font-size:15px;" style-hover="color:var(--gold);">Início</a>
+<a href="Sobre.dc.html" style="color:var(--cream);text-decoration:none;font-weight:600;font-size:15px;" style-hover="color:var(--gold);">Sobre</a>
+<a href="Contato.dc.html" style="color:var(--gold);text-decoration:none;font-weight:700;font-size:15px;">Contato</a>
+<a href="{{ waLink }}" target="_blank" rel="noopener" style="background:var(--terracotta);color:white;text-decoration:none;padding:10px 22px;border-radius:999px;font-weight:700;font-size:14px;" style-hover="background:var(--terracotta-deep);">WhatsApp</a>
+</nav>
+</header>
+<section style="position:relative;padding:110px 6vw 80px;background:radial-gradient(circle at 15% 20%, var(--wood2) 0%, transparent 55%), repeating-linear-gradient(115deg, oklch(30% 0.055 150) 0px, oklch(30% 0.055 150) 2px, transparent 2px, transparent 7px), linear-gradient(165deg, var(--wood) 0%, oklch(15% 0.04 150) 100%);overflow:hidden;" style-before="content:'';position:absolute;inset:0;background-image:repeating-linear-gradient(115deg, oklch(50% 0.08 150 / .25) 0px, oklch(50% 0.08 150 / .25) 2px, transparent 2px, transparent 9px);animation:grainShift 22s linear infinite;pointer-events:none;">
+<div style="position:relative;z-index:2;max-width:700px;">
+<span style="display:inline-block;padding:7px 16px;border:1px solid var(--gold);border-radius:999px;color:var(--gold);font-size:13px;letter-spacing:1.5px;text-transform:uppercase;font-weight:600;margin-bottom:24px;">Contato</span>
+<h1 style="font-family:'Bitter',serif;font-weight:800;font-size:clamp(34px,4.6vw,56px);line-height:1.1;color:var(--cream);margin:0 0 18px;animation:fadeUp .8s ease-out both;">Venha nos visitar.</h1>
+<p style="font-size:17px;line-height:1.6;color:oklch(88% 0.01 85);margin:0;animation:fadeUp .8s .15s ease-out both;">Preços e recomendações a gente passa direto pelo WhatsApp — chama a gente.</p>
+</div>
+</section>
+<section style="padding:90px 6vw;max-width:1280px;margin:0 auto;">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:60px;">
+<div>
+<h2 style="font-family:'Bitter',serif;font-weight:800;font-size:26px;margin:0 0 20px;">Endereço</h2>
+<p style="font-size:16px;line-height:1.6;color:var(--ink-soft);margin:0 0 6px;">Av. Maripá, 6001</p>
+<p style="font-size:16px;line-height:1.6;color:var(--ink-soft);margin:0 0 24px;">Jardim La Salle, Toledo - PR, 85902-060</p>
+<div style="display:inline-flex;align-items:center;gap:10px;background:var(--paper);border:1px solid var(--line);padding:10px 18px;border-radius:999px;margin-bottom:26px;">
+<span style="width:9px;height:9px;border-radius:50%;background:{{ statusColor }};animation:dotPulse 2.2s ease-in-out infinite;"></span>
+<span style="font-size:14px;font-weight:600;color:var(--ink);">{{ statusText }}</span>
+</div>
+<div style="display:flex;gap:16px;flex-wrap:wrap;margin-bottom:44px;">
+<a href="{{ mapsDirectionsLink }}" target="_blank" rel="noopener" style="background:var(--wood);color:var(--cream);text-decoration:none;padding:14px 26px;border-radius:10px;font-weight:700;font-size:15px;" style-hover="background:var(--wood2);">Como chegar</a>
+<a href="{{ waLink }}" target="_blank" rel="noopener" style="background:var(--terracotta);color:white;text-decoration:none;padding:14px 26px;border-radius:10px;font-weight:700;font-size:15px;" style-hover="background:var(--terracotta-deep);">Chamar no WhatsApp</a>
+</div>
+<h2 style="font-family:'Bitter',serif;font-weight:800;font-size:22px;margin:0 0 18px;">Horário de funcionamento</h2>
+<sc-for list="{{ weekHours }}" as="d" hint-placeholder-count="7">
+<div style="display:flex;justify-content:space-between;max-width:420px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px;">
+<span style="color:{{ d.color }};font-weight:{{ d.weight }};">{{ d.label }}</span>
+<span style="color:{{ d.color }};font-weight:{{ d.weight }};">{{ d.hours }}</span>
+</div>
+</sc-for>
+</div>
+<sc-if value="{{ showMap }}" hint-placeholder-val="{{ true }}">
+<div style="border-radius:18px;overflow:hidden;min-height:420px;border:1px solid var(--line);">
+<iframe src="{{ mapEmbedSrc }}" width="100%" height="100%" style="border:0;display:block;min-height:420px;" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Localização do Moinho Toledense"></iframe>
+</div>
+</sc-if>
+</div>
+</section>
+<section style="padding:80px 6vw 100px;max-width:1280px;margin:0 auto;">
+<div style="display:grid;grid-template-columns:minmax(280px,420px) 1fr;gap:60px;align-items:center;background:var(--wood);border-radius:20px;padding:50px;color:var(--cream);">
+<div style="border-radius:16px;overflow:hidden;height:280px;">
+<image-slot id="contato-fachada" shape="rect" placeholder="foto: fachada da loja"></image-slot>
+</div>
+<div>
+<span style="color:var(--gold);font-weight:700;letter-spacing:2px;text-transform:uppercase;font-size:13px;">Fale com a gente</span>
+<h2 style="font-family:'Bitter',serif;font-weight:800;font-size:clamp(24px,2.8vw,32px);margin:12px 0 18px;">Prefere WhatsApp? A gente também.</h2>
+<p style="font-size:15px;line-height:1.7;color:oklch(88% 0.01 85);margin:0 0 26px;">Tire dúvidas, peça indicação ou consulte preços diretamente com o time — respondemos rápido.</p>
+<a href="{{ waLink }}" target="_blank" rel="noopener" style="display:inline-block;background:var(--terracotta);color:white;text-decoration:none;padding:14px 30px;border-radius:10px;font-weight:700;font-size:15px;" style-hover="background:var(--terracotta-deep);">(45) 99916-7734</a>
+</div>
+</div>
+</section>
+<footer style="padding:70px 6vw 40px;background:var(--wood2);color:oklch(88% 0.01 85);">
+<div style="max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:50px;">
+<div>
+<div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+<img src="uploads/moinho.png" alt="Moinho Toledense" style="height:44px;border-radius:8px;"/>
+<span style="font-family:'Bitter',serif;font-weight:800;font-size:17px;color:var(--cream);">MOINHO TOLEDENSE</span>
+</div>
+<p style="font-size:14px;line-height:1.6;max-width:320px;margin:0;">Ração e insumos agropecuários em Toledo (PR). Atendimento técnico, sem cliché.</p>
+</div>
+<div>
+<h4 style="color:var(--cream);font-size:14px;letter-spacing:1.5px;text-transform:uppercase;margin:0 0 16px;">Navegue</h4>
+<div style="display:flex;flex-direction:column;gap:10px;">
+<a href="Home.dc.html" style="color:inherit;text-decoration:none;font-size:14px;" style-hover="color:var(--gold);">Início</a>
+<a href="Sobre.dc.html" style="color:inherit;text-decoration:none;font-size:14px;" style-hover="color:var(--gold);">Sobre nós</a>
+<a href="Contato.dc.html" style="color:inherit;text-decoration:none;font-size:14px;" style-hover="color:var(--gold);">Contato</a>
+</div>
+</div>
+<div>
+<h4 style="color:var(--cream);font-size:14px;letter-spacing:1.5px;text-transform:uppercase;margin:0 0 16px;">Contato</h4>
+<p style="font-size:14px;line-height:1.6;margin:0 0 6px;">Av. Maripá, 6001</p>
+<p style="font-size:14px;line-height:1.6;margin:0 0 14px;">Jardim La Salle, Toledo - PR</p>
+<a href="{{ waLink }}" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:none;font-weight:700;font-size:14px;">WhatsApp: (45) 99916-7734</a>
+</div>
+</div>
+<div style="max-width:1280px;margin:50px auto 0;padding-top:24px;border-top:1px solid oklch(38% 0.05 150);font-size:12.5px;color:oklch(65% 0.01 85);">© {{ year }} Moinho Toledense. Todos os direitos reservados.</div>
+</footer>
+<a href="{{ waLink }}" target="_blank" rel="noopener" style="position:fixed;bottom:26px;right:26px;z-index:60;display:flex;align-items:center;gap:10px;background:var(--terracotta);color:white;text-decoration:none;padding:15px 22px;border-radius:999px;font-weight:700;font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,.35);animation:pulseRing 2.4s infinite;" style-hover="background:var(--terracotta-deep);">
+<span style="width:9px;height:9px;border-radius:50%;background:white;"></span>
+Fale no WhatsApp
+</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;showMap&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Mapa&quot;},&quot;whatsappMessage&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Olá! Gostaria de saber mais sobre os produtos do Moinho Toledense.&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;WhatsApp&quot;}}">
+class Component extends DCLogic {
+  state = { now: new Date() };
+  renderVals() {
+    const schedule = {
+      0: [],
+      1: [[480, 720], [810, 1110]],
+      2: [[480, 720], [810, 1110]],
+      3: [[480, 720], [810, 1110]],
+      4: [[480, 720], [810, 1110]],
+      5: [[480, 720], [810, 1110]],
+      6: [[480, 750]],
+    };
+    const dayLabels = ['Domingo', 'Segunda-feira', 'Terça-feira', 'Quarta-feira', 'Quinta-feira', 'Sexta-feira', 'Sábado'];
+    const fmt = (m) => { const h = Math.floor(m / 60), mm = m % 60; return String(h).padStart(2, '0') + ':' + String(mm).padStart(2, '0'); };
+    const now = this.state.now;
+    const day = now.getDay();
+    const minutes = now.getHours() * 60 + now.getMinutes();
+    const ranges = schedule[day];
+    let isOpen = false, statusText = '';
+    for (const [s, e] of ranges) { if (minutes >= s && minutes < e) { isOpen = true; statusText = 'Aberto agora · fecha às ' + fmt(e); break; } }
+    if (!isOpen) {
+      const next = ranges.find(([s]) => minutes < s);
+      if (next) {
+        statusText = 'Fechado agora · abre às ' + fmt(next[0]);
+      } else {
+        let d = day, found = null, tries = 0;
+        while (tries < 7 && !found) { d = (d + 1) % 7; tries++; if (schedule[d].length) { found = { day: d, open: schedule[d][0][0] }; } }
+        if (found) { statusText = 'Fechado agora · abre ' + (found.day === (day + 1) % 7 ? 'amanhã' : dayLabels[found.day]) + ' às ' + fmt(found.open); }
+        else statusText = 'Fechado agora';
+      }
+    }
+    const statusColor = isOpen ? 'oklch(60% 0.15 145)' : 'oklch(55% 0.19 25)';
+    const weekOrder = [1, 2, 3, 4, 5, 6, 0];
+    const weekHours = weekOrder.map((d) => {
+      const r = schedule[d];
+      const hours = r.length ? r.map(([s, e]) => fmt(s) + '–' + fmt(e)).join(', ') : 'Fechado';
+      const isToday = d === day;
+      return { label: dayLabels[d], hours, color: isToday ? 'var(--terracotta)' : 'var(--ink)', weight: isToday ? 700 : 400 };
+    });
+    const address = 'Av. Maripá, 6001 - Jardim La Salle, Toledo - PR, 85902-060';
+    const msg = this.props.whatsappMessage ?? 'Olá! Gostaria de saber mais sobre os produtos do Moinho Toledense.';
+    const waLink = 'https://wa.me/5545999167734?text=' + encodeURIComponent(msg);
+    return {
+      waLink, statusText, statusColor, weekHours,
+      mapsDirectionsLink: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(address),
+      mapEmbedSrc: 'https://www.google.com/maps?q=' + encodeURIComponent(address) + '&output=embed',
+      showMap: this.props.showMap ?? true,
+      year: now.getFullYear(),
+    };
+  }
+}
+</script>
+</body>
+</html>

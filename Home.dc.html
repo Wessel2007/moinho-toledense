@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<div style="--cream:oklch(97% 0.01 95);--paper:oklch(99% 0.004 95);--ink:oklch(20% 0.015 150);--ink-soft:oklch(40% 0.015 150);--wood:oklch(26% 0.05 150);--wood2:oklch(33% 0.06 150);--gold:oklch(80% 0.15 95);--gold-deep:oklch(70% 0.15 92);--terracotta:oklch(52% 0.19 25);--terracotta-deep:oklch(44% 0.19 24);--line:oklch(88% 0.015 95);font-family:'Karla',sans-serif;background:var(--cream);color:var(--ink);min-height:100vh;overflow-x:hidden;">
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700;800;900&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="./image-slot.js"></script>
+<style>
+body{margin:0;}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes pulseRing{0%{box-shadow:0 0 0 0 rgba(150,66,38,.5)}70%{box-shadow:0 0 0 18px rgba(150,66,38,0)}100%{box-shadow:0 0 0 0 rgba(150,66,38,0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes grainShift{0%{background-position:0 0}100%{background-position:160px 90px}}
+@keyframes cardPop{0%{transform:translateY(0) scale(1)}50%{transform:translateY(-9px) scale(1.025)}100%{transform:translateY(-6px) scale(1.01)}}
+@keyframes dotPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.5);opacity:.55}}
+@keyframes slideInLeft{from{opacity:0;transform:translateX(-50px)}to{opacity:1;transform:translateX(0)}}
+@keyframes slideInRight{from{opacity:0;transform:translateX(50px)}to{opacity:1;transform:translateX(0)}}
+</style>
+</helmet>
+<header style="position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:14px 5vw;background:var(--wood);box-shadow:0 4px 24px rgba(0,0,0,.25);flex-wrap:wrap;">
+<a href="Home.dc.html" style="display:flex;align-items:center;gap:14px;text-decoration:none;">
+<img src="uploads/moinho.png" alt="Moinho Toledense" style="height:50px;width:auto;display:block;border-radius:8px;"/>
+<span style="display:flex;flex-direction:column;line-height:1.15;">
+<span style="font-family:'Bitter',serif;font-weight:800;font-size:19px;color:var(--cream);letter-spacing:.3px;">MOINHO TOLEDENSE</span>
+<span style="font-size:11px;color:var(--gold);letter-spacing:2.5px;text-transform:uppercase;">Ração & Agropecuária</span>
+</span>
+</a>
+<nav style="display:flex;align-items:center;gap:30px;flex-wrap:wrap;">
+<a href="Home.dc.html" style="color:var(--gold);text-decoration:none;font-weight:700;font-size:15px;">Início</a>
+<a href="Sobre.dc.html" style="color:var(--cream);text-decoration:none;font-weight:600;font-size:15px;" style-hover="color:var(--gold);">Sobre</a>
+<a href="Contato.dc.html" style="color:var(--cream);text-decoration:none;font-weight:600;font-size:15px;" style-hover="color:var(--gold);">Contato</a>
+<a href="{{ waLink }}" target="_blank" rel="noopener" style="background:var(--terracotta);color:white;text-decoration:none;padding:10px 22px;border-radius:999px;font-weight:700;font-size:14px;" style-hover="background:var(--terracotta-deep);">WhatsApp</a>
+</nav>
+</header>
+<section id="home-hero-zone" style="position:relative;padding:120px 6vw 100px;background:radial-gradient(circle at 15% 20%, var(--wood2) 0%, transparent 55%), repeating-linear-gradient(115deg, oklch(30% 0.055 150) 0px, oklch(30% 0.055 150) 2px, transparent 2px, transparent 7px), linear-gradient(165deg, var(--wood) 0%, oklch(15% 0.04 150) 100%);overflow:hidden;" style-before="content:'';position:absolute;inset:0;background-image:repeating-linear-gradient(115deg, oklch(50% 0.08 150 / .25) 0px, oklch(50% 0.08 150 / .25) 2px, transparent 2px, transparent 9px);animation:grainShift 22s linear infinite;pointer-events:none;">
+<div style="position:relative;z-index:2;max-width:760px;">
+<span style="display:inline-block;padding:7px 16px;border:1px solid var(--gold);border-radius:999px;color:var(--gold);font-size:13px;letter-spacing:1.5px;text-transform:uppercase;font-weight:600;margin-bottom:28px;">Toledo · Paraná</span>
+<h1 style="font-family:'Bitter',serif;font-weight:800;font-size:clamp(38px,5.5vw,68px);line-height:1.05;color:var(--cream);margin:0 0 22px;animation:fadeUp .8s ease-out both;">Nutrição séria pra quem você trata como família.</h1>
+<p style="font-size:clamp(16px,1.6vw,20px);line-height:1.6;color:oklch(88% 0.01 85);max-width:600px;margin:0 0 36px;animation:fadeUp .8s .15s ease-out both;">Ração, suplementos e insumos agropecuários para cães, gatos, aves e muito mais — com orientação técnica de quem entende do assunto há gerações.</p>
+<div style="display:flex;gap:18px;flex-wrap:wrap;align-items:center;animation:fadeUp .8s .3s ease-out both;">
+<a href="{{ waLink }}" target="_blank" rel="noopener" style="background:var(--terracotta);color:white;text-decoration:none;padding:16px 30px;border-radius:10px;font-weight:700;font-size:16px;box-shadow:0 8px 24px rgba(0,0,0,.3);" style-hover="background:var(--terracotta-deep);">Falar no WhatsApp</a>
+<a href="Contato.dc.html" style="color:var(--cream);text-decoration:none;padding:16px 30px;border:1px solid oklch(60% 0.02 85 / 0.4);border-radius:10px;font-weight:700;font-size:16px;" style-hover="border-color:var(--gold);color:var(--gold);">Como chegar</a>
+</div>
+<sc-if value="{{ showOpenBadge }}" hint-placeholder-val="{{ true }}">
+<div style="margin-top:40px;display:inline-flex;align-items:center;gap:10px;background:oklch(22% 0.03 150 / 0.5);border:1px solid oklch(60% 0.02 85 / 0.25);padding:10px 18px;border-radius:999px;animation:fadeUp .8s .45s ease-out both;">
+<span style="width:9px;height:9px;border-radius:50%;background:{{ statusColor }};display:inline-block;animation:dotPulse 2.2s ease-in-out infinite;"></span>
+<span style="color:var(--cream);font-size:14px;font-weight:600;">{{ statusText }}</span>
+</div>
+</sc-if>
+</div>
+</section>
+<sc-if value="{{ showBrandMarquee }}" hint-placeholder-val="{{ true }}">
+<div style="padding:22px 0 18px;background:var(--paper);border-bottom:1px solid var(--line);overflow:hidden;opacity:0;transform:translateY(24px);transition:opacity .7s ease-out, transform .7s ease-out;" data-reveal="1">
+<div style="display:flex;width:max-content;gap:56px;animation:marquee 32s linear infinite;margin-bottom:14px;">
+<sc-for list="{{ brandsDoubled }}" as="b" hint-placeholder-count="20">
+<span style="font-family:'Bitter',serif;font-weight:700;font-size:19px;color:var(--ink-soft);white-space:nowrap;letter-spacing:.5px;">{{ b }}</span>
+</sc-for>
+</div>
+<div style="display:flex;width:max-content;gap:44px;animation:marquee 26s linear infinite reverse;opacity:.55;">
+<sc-for list="{{ brandsDoubled }}" as="b2" hint-placeholder-count="20">
+<span style="font-family:'Bitter',serif;font-weight:600;font-size:14px;color:var(--ink-soft);white-space:nowrap;letter-spacing:1.5px;text-transform:uppercase;">{{ b2 }}</span>
+</sc-for>
+</div>
+</div>
+</sc-if>
+<section style="padding:100px 6vw;max-width:1280px;margin:0 auto;">
+<div style="max-width:640px;margin:0 0 56px;">
+<span style="color:var(--terracotta);font-weight:700;letter-spacing:2px;text-transform:uppercase;font-size:13px;">O que temos</span>
+<h2 style="font-family:'Bitter',serif;font-weight:800;font-size:clamp(28px,3.4vw,42px);margin:10px 0 0;color:var(--ink);">Para cada espécie, o cuidado certo.</h2>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:24px;">
+<div style="background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:32px 28px;opacity:0;transform:translateY(24px);transition:opacity .7s ease-out, transform .7s ease-out;" data-reveal="1" style-hover="animation:cardPop .5s ease forwards;box-shadow:0 16px 32px rgba(0,0,0,.08);">
+<span style="width:56px;height:56px;border-radius:50%;background:var(--gold);color:var(--wood);font-family:'Bitter',serif;font-weight:800;font-size:22px;display:flex;align-items:center;justify-content:center;margin-bottom:20px;">C</span>
+<h3 style="font-family:'Bitter',serif;font-weight:700;font-size:19px;margin:0 0 8px;">Cães</h3>
+<p style="font-size:14.5px;line-height:1.55;color:var(--ink-soft);margin:0;">Rações para todas as fases e portes, das linhas mais respeitadas do mercado.</p>
+</div>
+<div style="background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:32px 28px;opacity:0;transform:translateY(24px);transition:opacity .7s ease-out, transform .7s ease-out;" data-reveal="1" style-hover="animation:cardPop .5s ease forwards;box-shadow:0 16px 32px rgba(0,0,0,.08);">
+<span style="width:56px;height:56px;border-radius:50%;background:var(--terracotta);color:white;font-family:'Bitter',serif;font-weight:800;font-size:22px;display:flex;align-items:center;justify-content:center;margin-bottom:20px;">G</span>
+<h3 style="font-family:'Bitter',serif;font-weight:700;font-size:19px;margin:0 0 8px;">Gatos</h3>
+<p style="font-size:14.5px;line-height:1.55;color:var(--ink-soft);margin:0;">Nutrição específica pra cada idade e necessidade, com atendimento que orienta de verdade.</p>
+</div>
+<div style="background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:32px 28px;opacity:0;transform:translateY(24px);transition:opacity .7s ease-out, transform .7s ease-out;" data-reveal="1" style-hover="animation:cardPop .5s ease forwards;box-shadow:0 16px 32px rgba(0,0,0,.08);">
+<span style="width:56px;height:56px;border-radius:50%;background:var(--wood2);color:var(--cream);font-family:'Bitter',serif;font-weight:800;font-size:22px;display:flex;align-items:center;justify-content:center;margin-bottom:20px;">A</span>
+<h3 style="font-family:'Bitter',serif;font-weight:700;font-size:19px;margin:0 0 8px;">Aves</h3>
+<p style="font-size:14.5px;line-height:1.55;color:var(--ink-soft);margin:0;">Misturas e rações pra criação e aves de estimação, do básico ao especial.</p>
+</div>
+<div style="background:var(--paper);border:2px solid var(--gold);border-radius:16px;padding:0;overflow:hidden;position:relative;opacity:0;transform:translateY(24px);transition:opacity .7s ease-out, transform .7s ease-out;" data-reveal="1" style-hover="animation:cardPop .5s ease forwards;box-shadow:0 16px 32px rgba(0,0,0,.08);">
+<span style="position:absolute;top:14px;left:14px;z-index:2;background:var(--terracotta);color:white;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:5px 12px;border-radius:999px;">Destaque da casa</span>
+<div style="height:150px;">
+<image-slot id="home-fuba" shape="rect" placeholder="foto: Fubá Guarani"></image-slot>
+</div>
+<div style="padding:24px 24px 28px;">
+<h3 style="font-family:'Bitter',serif;font-weight:700;font-size:19px;margin:0 0 8px;">Fubá Guarani</h3>
+<p style="font-size:14.5px;line-height:1.55;color:var(--ink-soft);margin:0;">Nosso famoso fubá, moído com a tradição que dá nome à casa.</p>
+</div>
+</div>
+<div style="background:var(--paper);border:2px solid var(--gold);border-radius:16px;padding:0;overflow:hidden;position:relative;opacity:0;transform:translateY(24px);transition:opacity .7s ease-out, transform .7s ease-out;" data-reveal="1" style-hover="animation:cardPop .5s ease forwards;box-shadow:0 16px 32px rgba(0,0,0,.08);">
+<span style="position:absolute;top:14px;left:14px;z-index:2;background:var(--terracotta);color:white;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:5px 12px;border-radius:999px;">Destaque da casa</span>
+<div style="height:150px;">
+<image-slot id="home-misturinha" shape="rect" placeholder="foto: misturinha para pássaros"></image-slot>
+</div>
+<div style="padding:24px 24px 28px;">
+<h3 style="font-family:'Bitter',serif;font-weight:700;font-size:19px;margin:0 0 8px;">Misturinha para Pássaros</h3>
+<p style="font-size:14.5px;line-height:1.55;color:var(--ink-soft);margin:0;">A mistura preferida de quem cria pássaros na região.</p>
+</div>
+</div>
+</div>
+</section>
+<section style="padding:100px 6vw;background:var(--wood);color:var(--cream);">
+<div style="max-width:1280px;margin:0 auto;display:grid;grid-template-columns:minmax(280px,420px) 1fr;gap:60px;align-items:center;">
+<div style="border-radius:18px;overflow:hidden;height:340px;opacity:0;transform:translateX(-50px);transition:opacity .8s ease-out, transform .8s ease-out;" data-reveal="1">
+<image-slot id="home-storefront" shape="rect" placeholder="foto: fachada da loja"></image-slot>
+</div>
+<div style="opacity:0;transform:translateX(50px);transition:opacity .8s ease-out, transform .8s ease-out;" data-reveal="1">
+<span style="color:var(--gold);font-weight:700;letter-spacing:2px;text-transform:uppercase;font-size:13px;">Nossa história</span>
+<h2 style="font-family:'Bitter',serif;font-weight:800;font-size:clamp(26px,3vw,38px);margin:12px 0 20px;">Uma história de família, grão a grão.</h2>
+<p style="font-size:16px;line-height:1.7;color:oklch(88% 0.01 85);max-width:560px;margin:0 0 28px;">Fundado por Edelberto Wessel, o Moinho Toledense nasceu do compromisso de oferecer produtos de confiança pra quem depende da gente pra alimentar bem os animais. Hoje, sob a mesma família, seguimos com orientação técnica de verdade — sem enrolação.</p>
+<a href="Sobre.dc.html" style="color:var(--gold);text-decoration:none;font-weight:700;font-size:15px;border-bottom:2px solid var(--gold);padding-bottom:3px;" style-hover="color:var(--cream);border-color:var(--cream);">Conheça nossa história e equipe →</a>
+</div>
+</div>
+</section>
+<section style="padding:100px 6vw;max-width:1280px;margin:0 auto;">
+<div style="text-align:center;max-width:640px;margin:0 auto 50px;opacity:0;transform:translateY(24px);transition:opacity .7s ease-out, transform .7s ease-out;" data-reveal="1">
+<span style="color:var(--terracotta);font-weight:700;letter-spacing:2px;text-transform:uppercase;font-size:13px;">Avaliações</span>
+<h2 style="font-family:'Bitter',serif;font-weight:800;font-size:clamp(28px,3.4vw,42px);margin:10px 0 16px;">O que dizem no Google</h2>
+<p style="font-size:15px;color:var(--ink-soft);margin:0;">Em breve, avaliações reais dos nossos clientes aparecerão aqui.</p>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;">
+<sc-for list="{{ reviewPlaceholders }}" as="r" hint-placeholder-count="3">
+<div style="background:var(--paper);border:1px dashed var(--line);border-radius:14px;padding:26px;opacity:0;transform:translateY(24px);transition:opacity .7s ease-out, transform .7s ease-out;" data-reveal="1">
+<div style="color:var(--gold-deep);font-size:16px;letter-spacing:2px;margin-bottom:14px;">★★★★★</div>
+<div style="height:10px;border-radius:6px;background:var(--line);width:92%;margin-bottom:10px;"></div>
+<div style="height:10px;border-radius:6px;background:var(--line);width:78%;margin-bottom:10px;"></div>
+<div style="height:10px;border-radius:6px;background:var(--line);width:60%;margin-bottom:18px;"></div>
+<span style="font-size:12px;color:var(--ink-soft);letter-spacing:1px;text-transform:uppercase;">Avaliação em breve</span>
+</div>
+</sc-for>
+</div>
+<div style="text-align:center;margin-top:36px;">
+<a href="https://www.google.com/maps/search/?api=1&query=Moinho+Toledense+Toledo+PR" target="_blank" rel="noopener" style="color:var(--terracotta);font-weight:700;text-decoration:none;border-bottom:2px solid var(--terracotta);padding-bottom:3px;" style-hover="color:var(--terracotta-deep);border-color:var(--terracotta-deep);">Ver avaliações no Google →</a>
+</div>
+</section>
+<section style="padding:100px 6vw;background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+<div style="max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:60px;">
+<div style="opacity:0;transform:translateX(-50px);transition:opacity .8s ease-out, transform .8s ease-out;" data-reveal="1">
+<span style="color:var(--terracotta);font-weight:700;letter-spacing:2px;text-transform:uppercase;font-size:13px;">Visite a loja</span>
+<h2 style="font-family:'Bitter',serif;font-weight:800;font-size:clamp(26px,3vw,38px);margin:12px 0 20px;">{{ addressLine1 }}</h2>
+<p style="font-size:15px;color:var(--ink-soft);margin:0 0 28px;">{{ addressLine2 }}</p>
+<div style="display:inline-flex;align-items:center;gap:10px;background:var(--cream);border:1px solid var(--line);padding:10px 18px;border-radius:999px;margin-bottom:30px;">
+<span style="width:9px;height:9px;border-radius:50%;background:{{ statusColor }};animation:dotPulse 2.2s ease-in-out infinite;"></span>
+<span style="font-size:14px;font-weight:600;color:var(--ink);">{{ statusText }}</span>
+</div>
+<div style="display:flex;gap:16px;flex-wrap:wrap;">
+<a href="{{ mapsDirectionsLink }}" target="_blank" rel="noopener" style="background:var(--wood);color:var(--cream);text-decoration:none;padding:14px 26px;border-radius:10px;font-weight:700;font-size:15px;" style-hover="background:var(--wood2);">Como chegar</a>
+<a href="Contato.dc.html" style="color:var(--ink);text-decoration:none;padding:14px 26px;border:1px solid var(--line);border-radius:10px;font-weight:700;font-size:15px;" style-hover="border-color:var(--terracotta);color:var(--terracotta);">Horários completos</a>
+</div>
+</div>
+<div style="background:var(--wood);border-radius:18px;padding:32px;color:var(--cream);opacity:0;transform:translateX(50px);transition:opacity .8s ease-out, transform .8s ease-out;" data-reveal="1">
+<h3 style="font-family:'Bitter',serif;font-weight:700;font-size:18px;margin:0 0 20px;">Horário de funcionamento</h3>
+<sc-for list="{{ weekHours }}" as="d" hint-placeholder-count="7">
+<div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid oklch(38% 0.05 150);font-size:14px;">
+<span style="color:{{ d.color }};font-weight:{{ d.weight }};">{{ d.label }}</span>
+<span style="color:{{ d.color }};font-weight:{{ d.weight }};">{{ d.hours }}</span>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+<footer style="padding:70px 6vw 40px;background:var(--wood2);color:oklch(88% 0.01 85);">
+<div style="max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:50px;">
+<div>
+<div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+<img src="uploads/moinho.png" alt="Moinho Toledense" style="height:44px;border-radius:8px;"/>
+<span style="font-family:'Bitter',serif;font-weight:800;font-size:17px;color:var(--cream);">MOINHO TOLEDENSE</span>
+</div>
+<p style="font-size:14px;line-height:1.6;max-width:320px;margin:0;">Ração e insumos agropecuários em Toledo (PR). Atendimento técnico, sem cliché.</p>
+</div>
+<div>
+<h4 style="color:var(--cream);font-size:14px;letter-spacing:1.5px;text-transform:uppercase;margin:0 0 16px;">Navegue</h4>
+<div style="display:flex;flex-direction:column;gap:10px;">
+<a href="Home.dc.html" style="color:inherit;text-decoration:none;font-size:14px;" style-hover="color:var(--gold);">Início</a>
+<a href="Sobre.dc.html" style="color:inherit;text-decoration:none;font-size:14px;" style-hover="color:var(--gold);">Sobre nós</a>
+<a href="Contato.dc.html" style="color:inherit;text-decoration:none;font-size:14px;" style-hover="color:var(--gold);">Contato</a>
+</div>
+</div>
+<div>
+<h4 style="color:var(--cream);font-size:14px;letter-spacing:1.5px;text-transform:uppercase;margin:0 0 16px;">Contato</h4>
+<p style="font-size:14px;line-height:1.6;margin:0 0 6px;">{{ addressLine1 }}</p>
+<p style="font-size:14px;line-height:1.6;margin:0 0 14px;">{{ addressLine2 }}</p>
+<a href="{{ waLink }}" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:none;font-weight:700;font-size:14px;">WhatsApp: (45) 99916-7734</a>
+</div>
+</div>
+<div style="max-width:1280px;margin:50px auto 0;padding-top:24px;border-top:1px solid oklch(38% 0.05 150);font-size:12.5px;color:oklch(65% 0.01 85);">© {{ year }} Moinho Toledense. Todos os direitos reservados.</div>
+</footer>
+<a href="{{ waLink }}" target="_blank" rel="noopener" style="position:fixed;bottom:26px;right:26px;z-index:60;display:flex;align-items:center;gap:10px;background:var(--terracotta);color:white;text-decoration:none;padding:15px 22px;border-radius:999px;font-weight:700;font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,.35);animation:pulseRing 2.4s infinite;" style-hover="background:var(--terracotta-deep);">
+<span style="width:9px;height:9px;border-radius:50%;background:white;"></span>
+Fale no WhatsApp
+</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;whatsappMessage&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Olá! Vim pelo site do Moinho Toledense e gostaria de mais informações.&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;WhatsApp&quot;},&quot;showOpenBadge&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Comportamento&quot;},&quot;showBrandMarquee&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Comportamento&quot;}}">
+class Component extends DCLogic {
+  state = { now: new Date() };
+  componentDidMount() {
+    this._t = setInterval(() => this.setState({ now: new Date() }), 60000);
+    this._observer = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) {
+          en.target.style.opacity = '1';
+          en.target.style.transform = 'none';
+          this._observer.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -80px 0px' });
+    document.querySelectorAll('[data-reveal]').forEach((el) => this._observer.observe(el));
+  }
+  componentWillUnmount() {
+    clearInterval(this._t);
+    if (this._observer) this._observer.disconnect();
+  }
+  renderVals() {
+    const schedule = {
+      0: [],
+      1: [[480, 720], [810, 1110]],
+      2: [[480, 720], [810, 1110]],
+      3: [[480, 720], [810, 1110]],
+      4: [[480, 720], [810, 1110]],
+      5: [[480, 720], [810, 1110]],
+      6: [[480, 750]],
+    };
+    const dayLabels = ['Domingo', 'Segunda-feira', 'Terça-feira', 'Quarta-feira', 'Quinta-feira', 'Sexta-feira', 'Sábado'];
+    const fmt = (m) => { const h = Math.floor(m / 60), mm = m % 60; return String(h).padStart(2, '0') + ':' + String(mm).padStart(2, '0'); };
+    const now = this.state.now;
+    const day = now.getDay();
+    const minutes = now.getHours() * 60 + now.getMinutes();
+    const ranges = schedule[day];
+    let isOpen = false, statusText = '';
+    for (const [s, e] of ranges) { if (minutes >= s && minutes < e) { isOpen = true; statusText = 'Aberto agora · fecha às ' + fmt(e); break; } }
+    if (!isOpen) {
+      const next = ranges.find(([s]) => minutes < s);
+      if (next) {
+        statusText = 'Fechado agora · abre às ' + fmt(next[0]);
+      } else {
+        let d = day, found = null, tries = 0;
+        while (tries < 7 && !found) { d = (d + 1) % 7; tries++; if (schedule[d].length) { found = { day: d, open: schedule[d][0][0] }; } }
+        if (found) { statusText = 'Fechado agora · abre ' + (found.day === (day + 1) % 7 ? 'amanhã' : dayLabels[found.day]) + ' às ' + fmt(found.open); }
+        else statusText = 'Fechado agora';
+      }
+    }
+    const statusColor = isOpen ? 'oklch(60% 0.15 145)' : 'oklch(55% 0.19 25)';
+    const weekOrder = [1, 2, 3, 4, 5, 6, 0];
+    const weekHours = weekOrder.map((d) => {
+      const r = schedule[d];
+      const hours = r.length ? r.map(([s, e]) => fmt(s) + '–' + fmt(e)).join(', ') : 'Fechado';
+      const isToday = d === day;
+      return { label: dayLabels[d], hours, color: isToday ? 'var(--gold)' : 'inherit', weight: isToday ? 700 : 400 };
+    });
+    const brands = ['Special Dog', 'Golden', 'Premier', 'Whiskas', 'Pedigree', 'Bionatural', 'Fórmula Natural', 'Biofresh', 'Friskies', 'Cat Chow', 'Dog Chow'];
+    const brandsDoubled = brands.concat(brands).map((b) => b + '   ·');
+    const msg = this.props.whatsappMessage ?? 'Olá! Vim pelo site do Moinho Toledense e gostaria de mais informações.';
+    const waLink = 'https://wa.me/5545999167734?text=' + encodeURIComponent(msg);
+    const mapsDirectionsLink = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Av. Maripá, 6001 - Jardim La Salle, Toledo - PR, 85902-060');
+    return {
+      waLink, mapsDirectionsLink, statusText, statusColor,
+      showOpenBadge: this.props.showOpenBadge ?? true,
+      showBrandMarquee: this.props.showBrandMarquee ?? true,
+      brandsDoubled, weekHours,
+      addressLine1: 'Av. Maripá, 6001',
+      addressLine2: 'Jardim La Salle, Toledo - PR, 85902-060',
+      reviewPlaceholders: [1, 2, 3],
+      year: now.getFullYear(),
+    };
+  }
+}
+</script>
+</body>
+</html>
